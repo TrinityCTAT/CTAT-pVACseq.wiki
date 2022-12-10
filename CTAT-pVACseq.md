@@ -26,7 +26,10 @@ Running CTAT-pVACseq is a two step process.
 
 
 ## Preprocessing 
-Before running CTAT-pVACseq, the RNA-seq data needs to go through the preprocessing steps. The following command will run this preprocessing step:
+Before running CTAT-pVACseq, the RNA-seq data needs to go through the preprocessing steps. This preprocessing step adds the proper annotations to each variant in the VCF. In order to run the preprocessing step, the user must have the proper reference files. 
+Trinity CTAT project provides a public reference library that holds all the needed reference files. The library can be found here (https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/).
+
+The following command will run this preprocessing step:
 
 ```
 java -jar cromwell-71.jar \
@@ -35,9 +38,6 @@ java -jar cromwell-71.jar \
 ```
 
 Users have to update the `inputs.json` file so that it includes the correct reference paths. The preprocessing workflow will output two VCFs; `annotated_TXGX.vcf`, and `<ID>_decomposed_output.vcf`.
-
-### References: 
-Trinity CTAT project provides a public reference library that holds all the needed reference files. The library can be installed here (https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/).
 
 ## pVACseq
 
@@ -56,5 +56,9 @@ Users have to update the `inputs.json` file and add the paths from the VCF outpu
 ```
 
 Within the input.json file, users can choose what HLAs types and epitopes lengths they want to use in the pVACseq analysis. Users can also choose what algorithms to use. 
+
+
+
+
 
 
