@@ -40,13 +40,16 @@ Users have to update the `inputs.json` file so that it includes the correct refe
 Trinity CTAT project provides a public reference library that holds all the needed reference files. The library can be installed here (https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/).
 
 ## pVACseq
+
 The output VCFs from the above preprocessing step can then be fed into the pVACseq workflow. The following command is used to run the pVACseq workflow. 
 ```
 java -jar cromwell-71.jar \
         run CTAT-pVACseq/WDL/pVACseq.wdl \
         -i inputs.json \
 ```
+
 Users have to update the `inputs.json` file and add the paths from the VCF outputs given by the preprocessing step. The `annotated_TXGX.vcf` will be your input VCF and `<ID>_decomposed_output.vcf` will be your input phased VCF.
+
 ```
 "pVACseq.VCF":"annotated_TXGX.vcf"
 "pVACseq.phased_VCF":"<ID>_decomposed_output.vcf"
