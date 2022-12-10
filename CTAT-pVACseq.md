@@ -11,12 +11,20 @@ Given the interest in personalized immunotherapy, **pVACtools** was developed by
 
 Trinity Cancer Transcriptome Analysis Toolkit (CTAT) aims to provide tools for leveraging RNA-seq to gain insights into the biology of cancer transcriptomes. CTAT-pVACseq uses the pVACseq framework to identify neoantigens leveraging RNA-seq data. 
 
-### Requirements:
+
+# Requirements
+CTAT-pVACseq requires the following program in order to run:
 * Java
 * Cromwell
 * Docker 
 
 # Running 
+Running CTAT-pVACseq is a two step process. 
+
+1. The first step is to run the preprocessing step. 
+2. The second Step is to run pVACseq.
+
+
 ## Preprocessing 
 Before running CTAT-pVACseq, the RNA-seq data needs to go through the preprocessing steps. The following command will run this preprocessing step:
 
@@ -45,3 +53,5 @@ Users have to update the `inputs.json` file and add the paths from the VCF outpu
 ```
 
 Within the input.json file, users can choose what HLAs types and epitopes lengths they want to use in the pVACseq analysis. Users can also choose what algorithms to use. 
+
+
