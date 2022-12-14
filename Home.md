@@ -40,14 +40,28 @@ java -jar cromwell-71.jar \
 
 Users have to update the `inputs.json` file so that it includes the correct reference paths. 
 The required input files include the following:
-* VCF
-* BAM
-* GTF
-* RNA-editing VCF
-* gnomad VCF
-* reference genome 
-* reference genome dictionary 
-* VEP Reference 
+
+| Inputs                    | Description                                                                  |
+|---------------------------|------------------------------------------------------------------------------|
+| HaplotypeCaller_VCF       | VCF (Variant Call Format) file containing variants, output by CTAT-Mutations |
+| HaplotypeCaller_VCF_index | Index file for the VCF input                                                 |
+| BAM                       | BAM alignment file, output by CTAT-Mutations                                 |
+| BAM_index                 | Index file for the BAM input                                                 |
+| GTF                       | GTF (General Transfer Format) file                                           |
+| RNA_editing_VCF           | VCF file containing RNA-editing sites                                        |
+| gnomadVCF                 | gnomAD VCF file                                                              |
+| gnomadVCFindex            | Index file for the gnomAD VCF                                                |
+| ref_dict                  | Dictionary for the refernce genome file                                      |
+| ref_fasta                 | Reference genome Fasta file                                                  |
+| ref_fasta_index           | Index for the reference Fasta file                                           |
+| VEP_Reference             | VEP (Variant Effect Predictor) resource file                                 |
+| Tumor_ID                  | ID for the given tumor sample                                                |
+| sample_id                 | ID for the given sample                                                      |
+
+
+All of the reference file can be found in the Trinity CTAT Resource Library described above. The VEP resource file can be downloaded using the following instructions.
+(http://useast.ensembl.org/info/docs/tools/vep/script/vep_cache.html#cache)
+
 
 
 The preprocessing workflow will output two VCFs; `annotated_TXGX.vcf`, and `<ID>_decomposed_output.vcf`.
