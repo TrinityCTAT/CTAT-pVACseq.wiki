@@ -10,7 +10,7 @@ MHC’s have a high level of allelic diversity. This high level of diversity res
 
 Given the interest in personalized immunotherapy, **pVACtools** was developed by the Griffith Lab at Washington Unitversity St. Louis to help identify and visualize these tumor neoantigens. pVACseq is a tool within the pVACtools toolkit that identifies and prioritizes neoantigens leveraging Tumor-Normal DNA and RNA data. 
 
-Trinity Cancer Transcriptome Analysis Toolkit (CTAT) aims to provide tools for leveraging RNA-seq to gain insights into the biology of cancer transcriptomes. CTAT-pVACseq uses the pVACseq framework to identify neoantigens leveraging RNA-seq data. 
+Trinity Cancer Transcriptome Analysis Toolkit (CTAT) aims to provide tools for leveraging RNA-seq to gain insights into the biology of cancer transcriptomes. CTAT-pVACseq uses the pVACseq framework to identify neoantigens leveraging RNA-seq data. CTAT-pVACseq best practices encourages users to run CTAT-Mutations pipeline and use outputs from CTAT-Mutations as inputs for CTAT-pVACseq. 
 
 
 # Requirements
@@ -38,7 +38,19 @@ java -jar cromwell-71.jar \
         -i inputs.json
 ```
 
-Users have to update the `inputs.json` file so that it includes the correct reference paths. The preprocessing workflow will output two VCFs; `annotated_TXGX.vcf`, and `<ID>_decomposed_output.vcf`.
+Users have to update the `inputs.json` file so that it includes the correct reference paths. 
+The required input files include the following:
+* VCF
+* BAM
+* GTF
+* RNA-editing VCF
+* gnomad VCF
+* reference genome 
+* reference genome dictionary 
+* VEP Reference 
+
+
+The preprocessing workflow will output two VCFs; `annotated_TXGX.vcf`, and `<ID>_decomposed_output.vcf`.
 
 ## pVACseq
 
@@ -57,6 +69,8 @@ Users have to update the `inputs.json` file and add the paths from the VCF outpu
 ```
 
 Within the input.json file, users can choose what HLAs types and epitopes lengths they want to use in the pVACseq analysis. Users can also choose what algorithms to use. 
+
+
 
 
 
