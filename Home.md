@@ -37,7 +37,7 @@ java -jar cromwell-71.jar \
         run CTAT-pVACseq/WDL/preprocessing_Main_RNAseq.wdl \
         -i inputs.json
 ```
-
+### Inputs
 Users have to update the `inputs.json` file so that it includes the correct reference paths. 
 The required input files include the following:
 
@@ -74,15 +74,21 @@ java -jar cromwell-71.jar \
         run CTAT-pVACseq/WDL/pVACseq.wdl \
         -i inputs.json \
 ```
-
+### Inputs
 Users have to update the `inputs.json` file and add the paths from the VCF outputs given by the preprocessing step. The `annotated_TXGX.vcf` will be your input VCF and `<ID>_decomposed_output.vcf` will be your input phased VCF.
 
-```
-"pVACseq.VCF":"annotated_TXGX.vcf"
-"pVACseq.phased_VCF":"<ID>_decomposed_output.vcf"
-```
-
 Within the input.json file, users can choose what HLAs types and epitopes lengths they want to use in the pVACseq analysis. Users can also choose what algorithms to use. 
+
+| Inputs                        | Description                                                                                                                                                                                                                                      |
+|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| VCF                           | VCF (Variant Call Format) file containing variants, output from preprocessing step `annotated_TXGX.vcf`                                                                                                                                          |
+| phased_VCF                    | VCF file that contains the phased proximal variant information, Output from preprocessing step `<ID>_decomposed_output.vcf`                                                                                                                      |
+| HLAs                          | Name of the allele to use for epitope prediction. Multiple alleles can be specified using a comma-separated list. ex.) `HLA-A*11:01,HLA-A*29:02,HLA-B*08:01,HLA-B*45:01,HLA-C*07:01,HLA-C*06:02`                                                 |
+| epitope_prediction_algorithms | The epitope prediction algorithms to use. Multiple prediction algorithms can be specified, separated by spaces. ex.) `MHCflurry MHCnuggetsI MHCnuggetsII NNalign NetMHC NetMHCIIpan NetMHCcons NetMHCpan PickPocket SMM SMMPMBEC SMMalign`       |
+| epitope_lengths_I             | Length of MHC Class I subpeptides (neoepitopes) to predict. Multiple epitope lengths can be specified using a comma-separated list. Typical epitope lengths vary between 8-15. Required for Class I prediction algorithms.  default: `8,9,10,11` |
+| sample_id                     | The ID for the given sample.                                                                                                                                                                                                                     |
+| cpus                          | CPU count to use                                                                                                                                                                                                                                 |
+
 
 
 
