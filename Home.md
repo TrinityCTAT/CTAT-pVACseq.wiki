@@ -100,7 +100,7 @@ After completion, CTAT-pVACseq outputs the results in the directory `output`. In
 
 | Output                      | Description                                                                                                             |
 |-----------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| <SampleID>.all_epitopes.tsv | All predicted epitopes and their binding affinity scores, with additional variant information.                          |
-| <SampleID>.filtered.tsv     | Epitopes after applying filters; cleavage site, stability predictions, and reference proteome similarity metrics added. |
+| < SampleID >.all_epitopes.tsv | All predicted epitopes and their binding affinity scores, with additional variant information.                          |
+| < SampleID >.filtered.tsv     | Epitopes after applying filters; cleavage site, stability predictions, and reference proteome similarity metrics added. |
 
 
