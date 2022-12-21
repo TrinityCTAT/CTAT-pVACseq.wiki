@@ -98,5 +98,9 @@ Within the input.json file, users can choose what HLAs types and epitopes length
 After completion, CTAT-pVACseq outputs the results in the directory `output`. In here is the directory `MHC_Class_I` which holds the MHC class I epitope predictions. 
 
 
+| Output                      | Description                                                                                                             |
+|-----------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| <SampleID>.all_epitopes.tsv | All predicted epitopes and their binding affinity scores, with additional variant information.                          |
+| <SampleID>.filtered.tsv     | Epitopes after applying filters; cleavage site, stability predictions, and reference proteome similarity metrics added. |
 
 
