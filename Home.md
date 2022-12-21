@@ -12,7 +12,7 @@ Given the interest in personalized immunotherapy, **pVACtools** was developed by
 
 Trinity Cancer Transcriptome Analysis Toolkit (CTAT) aims to provide tools for leveraging RNA-seq to gain insights into the biology of cancer transcriptomes. CTAT-pVACseq uses the pVACseq framework to identify neoantigens leveraging RNA-seq data. CTAT-pVACseq best practices encourages users to run CTAT-Mutations pipeline and use outputs from CTAT-Mutations as inputs for CTAT-pVACseq. 
 
-
+More information on pVACseq can be found on the pVACtools [website](https://pvactools.readthedocs.io/en/latest/pvacseq.html).
 # Requirements
 CTAT-pVACseq requires the following program in order to run:
 * Java
@@ -102,5 +102,7 @@ After completion, CTAT-pVACseq outputs the results in the directory `output`. In
 |-----------------------------|-------------------------------------------------------------------------------------------------------------------------|
 | < SampleID >.all_epitopes.tsv | All predicted epitopes and their binding affinity scores, with additional variant information.                          |
 | < SampleID >.filtered.tsv     | Epitopes after applying filters; cleavage site, stability predictions, and reference proteome similarity metrics added. |
+
+
 
 
