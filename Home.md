@@ -20,15 +20,24 @@ CTAT-pVACseq requires the following program in order to run:
 * Docker 
 
 # Running 
-Running CTAT-pVACseq is a two step process. 
+Running CTAT-pVACseq is a three step process. 
 
-1. The first step is to run the preprocessing step. 
-2. The second Step is to run pVACseq.
+1. Run the CTAT-Mutations pipeline to generate a BAM alignment and a VCF.
+2. Preprocessing the inputs for pVACseq.
+3. Running pVACseq.
+
+For the first 2 steps, the Trinity CTAT project provides a public reference library that holds most of the needed reference files. The library can be found [here](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/). Please make sure to use the same version throughout. The only additional reference file required is the [VEP resource file](http://useast.ensembl.org/info/docs/tools/vep/script/vep_cache.html#cache)
+
+## Running CTAT Mutations
+The first step of running the CTAT-pVACseq pipeline for a sample is to run the RNA-seq data through [the CTAT-Mutations pipeline](https://github.com/NCIP/ctat-mutations/wiki#running-the-ctat-mutations-pipeline) to get the BAM alignment and VCF calls we need.
+
+The easiest way to do that is to [use one of the containers](https://github.com/NCIP/ctat-mutations/wiki/ctat_mutations_docker_singularity) we provide.
 
 
 ## Preprocessing 
-Before running CTAT-pVACseq, the RNA-seq data needs to go through the preprocessing steps. This preprocessing step adds the proper annotations to each variant in the VCF. In order to run the preprocessing step, the user must have the proper reference files. 
-Trinity CTAT project provides a public reference library that holds all the needed reference files. The library can be found here (https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/).
+
+Following this, before running pVACseq itself, we process the CTAT-Mutations outputs to add a number of annotations. In order to run the preprocessing step, the user must have the proper reference files as described above.
+
 
 The following command will run this preprocessing step:
 
@@ -59,8 +68,7 @@ The required input files include the following:
 | sample_id                 | ID for the given sample                                                      |
 
 
-All of the reference file can be found in the Trinity CTAT Resource Library described above. The VEP resource file can be downloaded using the following instructions.
-(http://useast.ensembl.org/info/docs/tools/vep/script/vep_cache.html#cache)
+All of the reference file can be found in the [Trinity CTAT Resource Library](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/) described above. The VEP resource file can be downloaded using [the following instructions](http://useast.ensembl.org/info/docs/tools/vep/script/vep_cache.html#cache).
 
 
 
@@ -89,7 +97,11 @@ Within the input.json file, users can choose what HLAs types and epitopes length
 | sample_id                     | The ID for the given sample.                                                                                                                                                                                                                     |
 | cpus                          | CPU count to use                                                                                                                                                                                                                                 |
 
+### About the HLAs field
 
+If you know the HLA typing for the patient you have the RNA-seq sample of through other means, you can use that information in the pVACseq options. If however you do not have the information, you will need to run another tool to infer them from your RNA-seq data. Some of the tools available for bulk RNA data are:
+- [arcasHLA](https://github.com/RabadanLab/arcasHLA) (pub: https://academic.oup.com/bioinformatics/article/36/1/33/5512361)
+- [OptiType](https://github.com/FRED-2/OptiType) (pub: https://academic.oup.com/bioinformatics/article/30/23/3310/206910)
 
 
 
